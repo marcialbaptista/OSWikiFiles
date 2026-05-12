@@ -1,0 +1,18 @@
+Exercícios — Sistema de Ficheiros
+==================================
+
+**Exercício 1**
+
+Explique o que é um sistema de ficheiros e qual a sua principal função no sistema operativo.
+
+--------------------------------------------------
+
+**Exercício 2**
+
+Qual é a diferença entre um ficheiro e uma diretoria?
+
+--------------------------------------------------
+
+**Exercício 3**
+
+O que é um *file descriptor* e porque é importante?

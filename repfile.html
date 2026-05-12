@@ -1,0 +1,221 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" data-content_root="./">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Biblioteca stdio &mdash; OsWikiFiles 2026 documentation</title>
+      <link rel="stylesheet" type="text/css" href="_static/pygments.css?v=b20cc3f5" />
+      <link rel="stylesheet" type="text/css" href="_static/css/theme.css?v=9edc463e" />
+
+  
+      <script src="_static/jquery.js?v=5d32c60e"></script>
+      <script src="_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="_static/documentation_options.js?v=fc6fd62b"></script>
+      <script src="_static/doctools.js?v=fd6eb6e6"></script>
+      <script src="_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script src="_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="genindex.html" />
+    <link rel="search" title="Search" href="search.html" />
+    <link rel="next" title="Biblioteca stdio em detalhe" href="ler_escrever.html" />
+    <link rel="prev" title="System Calls (OS Calls)" href="SOcalls.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="index.html" class="icon icon-home">
+            OsWikiFiles
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <p class="caption" role="heading"><span class="caption-text">Contents:</span></p>
+<ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="intro_global.html">Introdução ao Sistema de Ficheiros</a></li>
+<li class="toctree-l1"><a class="reference internal" href="exercises.html">Exercícios — Sistema de Ficheiros</a></li>
+<li class="toctree-l1"><a class="reference internal" href="intro.html">File descriptor (fd)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="SOcalls.html">System Calls (OS Calls)</a></li>
+<li class="toctree-l1 current"><a class="current reference internal" href="#">Biblioteca stdio</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="#abrir-ficheiro">Abrir ficheiro</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#fechar-ficheiro">Fechar ficheiro</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#verificacao-de-erros">Verificação de Erros</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="ler_escrever.html">Biblioteca stdio em detalhe</a></li>
+<li class="toctree-l1"><a class="reference internal" href="exercises_solved.html">Resolução — Sistema de Ficheiros</a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="index.html">OsWikiFiles</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="index.html" class="icon icon-home" aria-label="Home"></a></li>
+      <li class="breadcrumb-item active">Biblioteca stdio</li>
+      <li class="wy-breadcrumbs-aside">
+            <a href="_sources/repfile.rst.txt" rel="nofollow"> View page source</a>
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section id="biblioteca-stdio">
+<h1>Biblioteca stdio<a class="headerlink" href="#biblioteca-stdio" title="Link to this heading"></a></h1>
+<p>Um ficheiro na biblioteca stdlib é designado por “stream” e é descrito por um apontador
+para o tipo FILE, designado por file pointer. O tipo FILE está definido no stdio.h.
+Existem três file pointers pré-definidos correspondentes aos fds 0, 1, 2:</p>
+<ul class="simple">
+<li><p>stdin: standard fd para entrada</p></li>
+<li><p>stdout: standard fd para saída</p></li>
+<li><p>stderr: standard fd para erros</p></li>
+</ul>
+<p>A biblioteca stdio tem vantagens comparada com chamadas directas ao SO. Ela permite
+usar o código em SOs diferentes sem nos preocuparmos com portabilidade.</p>
+<section id="abrir-ficheiro">
+<h2>Abrir ficheiro<a class="headerlink" href="#abrir-ficheiro" title="Link to this heading"></a></h2>
+<p>A função fopen() esta incluída em stdio.h e é usada para abrir um ficheiro num determinado modo (escrita, leitura, etc.).</p>
+<div class="highlight-c notranslate"><div class="highlight"><pre><span></span><span class="kt">FILE</span><span class="w"> </span><span class="o">*</span><span class="nf">fopen</span><span class="p">(</span><span class="k">const</span><span class="w"> </span><span class="kt">char</span><span class="w"> </span><span class="o">*</span><span class="n">filename</span><span class="p">,</span><span class="w"> </span><span class="k">const</span><span class="w"> </span><span class="kt">char</span><span class="w"> </span><span class="o">*</span><span class="n">mode</span><span class="p">);</span>
+</pre></div>
+</div>
+<p>Parameters:</p>
+<ul class="simple">
+<li><p>filename → nome do ficheiro a abrir</p></li>
+<li><p>mode → modo de acesso (por exemplo “r”, “w”, “a”, “r+”, “w+”, “a+”)</p></li>
+</ul>
+<p>Esta função retorna ponteiro para FILE se tudo correr bem ou então NULL (caso de erro).</p>
+</section>
+<section id="fechar-ficheiro">
+<h2>Fechar ficheiro<a class="headerlink" href="#fechar-ficheiro" title="Link to this heading"></a></h2>
+<p>A função fclose() é usada para fechar um ficheiro previamente aberto com fopen().</p>
+<p>Quando um ficheiro é fechado:</p>
+<ul class="simple">
+<li><p>os dados pendentes são escritos no disco</p></li>
+<li><p>os recursos associados ao ficheiro são libertados</p></li>
+<li><p>o ponteiro para o ficheiro deixa de ser válido</p></li>
+</ul>
+<div class="highlight-c notranslate"><div class="highlight"><pre><span></span><span class="kt">int</span><span class="w"> </span><span class="nf">fclose</span><span class="p">(</span><span class="kt">FILE</span><span class="w"> </span><span class="o">*</span><span class="n">stream</span><span class="p">);</span>
+</pre></div>
+</div>
+<ul class="simple">
+<li><p>stream → ponteiro para o ficheiro aberto</p></li>
+</ul>
+<p>Como é comportamento standard do C, esta função devolve 0 em caso de sucesso, e EOF em caso de erro.</p>
+<div class="highlight-c notranslate"><div class="highlight"><pre><span></span><span class="cp">#include</span><span class="w"> </span><span class="cpf">&lt;stdio.h&gt;</span>
+
+<span class="kt">int</span><span class="w"> </span><span class="nf">main</span><span class="p">()</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="kt">FILE</span><span class="w"> </span><span class="o">*</span><span class="n">fp</span><span class="p">;</span>
+
+<span class="w">    </span><span class="n">fp</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">fopen</span><span class="p">(</span><span class="s">&quot;dados.txt&quot;</span><span class="p">,</span><span class="w"> </span><span class="s">&quot;r&quot;</span><span class="p">);</span>
+
+<span class="w">    </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">fp</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="nb">NULL</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="n">printf</span><span class="p">(</span><span class="s">&quot;Erro ao abrir o ficheiro.</span><span class="se">\n</span><span class="s">&quot;</span><span class="p">);</span>
+<span class="w">        </span><span class="k">return</span><span class="w"> </span><span class="mi">1</span><span class="p">;</span>
+<span class="w">    </span><span class="p">}</span>
+
+<span class="w">    </span><span class="n">fclose</span><span class="p">(</span><span class="n">fp</span><span class="p">);</span>
+
+<span class="w">    </span><span class="k">return</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span>
+<span class="p">}</span>
+</pre></div>
+</div>
+</section>
+<section id="verificacao-de-erros">
+<h2>Verificação de Erros<a class="headerlink" href="#verificacao-de-erros" title="Link to this heading"></a></h2>
+<p>Existem duas funções importantes de verificação de erros: feof e ferror.
+São ambas funções da biblioteca padrão de C. As duas parecem iguais, mas verificam coisas diferentes.
+A feof indica se foi atingido o <strong>fim do ficheiro (EOF)</strong>. A ferror verifica se ocorreu um <strong>erro</strong> no ficheiro.</p>
+<div class="highlight-c notranslate"><div class="highlight"><pre><span></span><span class="kt">int</span><span class="w"> </span><span class="nf">feof</span><span class="p">(</span><span class="kt">FILE</span><span class="w"> </span><span class="o">*</span><span class="n">fp</span><span class="p">);</span>
+</pre></div>
+</div>
+<ul class="simple">
+<li><p>diferente de 0-&gt; chegou ao fim do ficheiro</p></li>
+<li><p>0-&gt; ainda não chegou ao fim</p></li>
+</ul>
+<div class="highlight-c notranslate"><div class="highlight"><pre><span></span><span class="kt">FILE</span><span class="w"> </span><span class="o">*</span><span class="n">fp</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">fopen</span><span class="p">(</span><span class="s">&quot;dados.txt&quot;</span><span class="p">,</span><span class="w"> </span><span class="s">&quot;r&quot;</span><span class="p">);</span>
+
+<span class="kt">char</span><span class="w"> </span><span class="n">c</span><span class="p">;</span>
+
+<span class="k">while</span><span class="w"> </span><span class="p">((</span><span class="n">c</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">fgetc</span><span class="p">(</span><span class="n">fp</span><span class="p">))</span><span class="w"> </span><span class="o">!=</span><span class="w"> </span><span class="n">EOF</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="n">printf</span><span class="p">(</span><span class="s">&quot;%c&quot;</span><span class="p">,</span><span class="w"> </span><span class="n">c</span><span class="p">);</span>
+<span class="p">}</span>
+
+<span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">feof</span><span class="p">(</span><span class="n">fp</span><span class="p">))</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="n">printf</span><span class="p">(</span><span class="s">&quot;Fim do ficheiro</span><span class="se">\n</span><span class="s">&quot;</span><span class="p">);</span>
+<span class="p">}</span>
+</pre></div>
+</div>
+<div class="highlight-c notranslate"><div class="highlight"><pre><span></span><span class="kt">int</span><span class="w"> </span><span class="nf">ferror</span><span class="p">(</span><span class="kt">FILE</span><span class="w"> </span><span class="o">*</span><span class="n">fp</span><span class="p">);</span>
+</pre></div>
+</div>
+<ul class="simple">
+<li><p>diferente de 0-&gt; houve erro</p></li>
+<li><p>0-&gt; sem erro</p></li>
+</ul>
+<div class="highlight-c notranslate"><div class="highlight"><pre><span></span><span class="kt">FILE</span><span class="w"> </span><span class="o">*</span><span class="n">fp</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">fopen</span><span class="p">(</span><span class="s">&quot;dados.txt&quot;</span><span class="p">,</span><span class="w"> </span><span class="s">&quot;r&quot;</span><span class="p">);</span>
+
+<span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">fgetc</span><span class="p">(</span><span class="n">fp</span><span class="p">)</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="n">EOF</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">feof</span><span class="p">(</span><span class="n">fp</span><span class="p">))</span>
+<span class="w">        </span><span class="n">printf</span><span class="p">(</span><span class="s">&quot;Fim do ficheiro</span><span class="se">\n</span><span class="s">&quot;</span><span class="p">);</span>
+<span class="w">    </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">ferror</span><span class="p">(</span><span class="n">fp</span><span class="p">))</span>
+<span class="w">        </span><span class="n">printf</span><span class="p">(</span><span class="s">&quot;Erro de leitura</span><span class="se">\n</span><span class="s">&quot;</span><span class="p">);</span>
+<span class="p">}</span>
+</pre></div>
+</div>
+</section>
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="SOcalls.html" class="btn btn-neutral float-left" title="System Calls (OS Calls)" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="ler_escrever.html" class="btn btn-neutral float-right" title="Biblioteca stdio em detalhe" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright 2026, Marcia L. Baptista.</p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>

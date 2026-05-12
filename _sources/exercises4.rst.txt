@@ -1,0 +1,80 @@
+Exercícios de Código — stdio em C
+=================================
+
+**Exercício 1**
+
+Escreva um programa em C que:
+
+* leia o nome de um utilizador
+* leia a idade
+* mostre a mensagem:
+
+.. code-block:: text
+
+   Olá Maria, tens 20 anos.
+
+--------------------------------------------------
+
+**Exercício 2**
+
+Escreva um programa em C que:
+
+* leia dois números inteiros
+* calcule a soma
+* mostre o resultado usando printf()
+
+Exemplo:
+
+.. code-block:: text
+
+   Soma = 15
+
+--------------------------------------------------
+
+**Exercício 3**
+
+Escreva um programa em C que:
+
+* leia um único caractere usando getchar()
+* mostre esse mesmo caractere usando putchar()
+
+--------------------------------------------------
+
+**Exercício 4**
+
+Escreva um programa em C que:
+
+* crie um ficheiro chamado dados.txt
+* escreva a frase:
+
+.. code-block:: text
+
+   Programação em C
+
+usando fprintf()
+
+--------------------------------------------------
+
+**Exercício 5**
+
+Escreva um programa em C que:
+
+* abra o ficheiro dados.txt
+* leia uma palavra usando fscanf()
+* mostre essa palavra no ecrã
+
+--------------------------------------------------
+
+**Exercício 6**
+
+Escreva um programa em C que:
+
+* peça ao utilizador três notas
+* calcule a média
+* mostre o resultado com duas casas decimais
+
+Exemplo:
+
+.. code-block:: text
+
+   Média = 14.67

@@ -1,0 +1,194 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" data-content_root="./">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Exercícios — File Descriptors em C &mdash; OsWikiFiles 2026 documentation</title>
+      <link rel="stylesheet" type="text/css" href="_static/pygments.css?v=b20cc3f5" />
+      <link rel="stylesheet" type="text/css" href="_static/css/theme.css?v=9edc463e" />
+
+  
+      <script src="_static/jquery.js?v=5d32c60e"></script>
+      <script src="_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="_static/documentation_options.js?v=fc6fd62b"></script>
+      <script src="_static/doctools.js?v=fd6eb6e6"></script>
+      <script src="_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script src="_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="genindex.html" />
+    <link rel="search" title="Search" href="search.html" />
+    <link rel="next" title="System Calls (OS Calls)" href="SOcalls.html" />
+    <link rel="prev" title="File descriptor (fd)" href="intro.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="index.html" class="icon icon-home">
+            OsWikiFiles
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <p class="caption" role="heading"><span class="caption-text">Contents:</span></p>
+<ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="intro_global.html">Introdução ao Sistema de Ficheiros</a></li>
+<li class="toctree-l1"><a class="reference internal" href="exercises.html">Exercícios — Sistema de Ficheiros</a></li>
+<li class="toctree-l1"><a class="reference internal" href="intro.html">File descriptor (fd)</a></li>
+<li class="toctree-l1 current"><a class="current reference internal" href="#">Exercícios — File Descriptors em C</a></li>
+<li class="toctree-l1"><a class="reference internal" href="SOcalls.html">System Calls (OS Calls)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="repfile.html">Biblioteca stdio</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ler_escrever.html">Biblioteca stdio em detalhe</a></li>
+<li class="toctree-l1"><a class="reference internal" href="exercises_solved.html">Resolução — Sistema de Ficheiros</a></li>
+<li class="toctree-l1"><a class="reference internal" href="exercises2_solved.html">Resolução — File Descriptors em C</a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="index.html">OsWikiFiles</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="index.html" class="icon icon-home" aria-label="Home"></a></li>
+      <li class="breadcrumb-item active">Exercícios — File Descriptors em C</li>
+      <li class="wy-breadcrumbs-aside">
+            <a href="_sources/exercises2.rst.txt" rel="nofollow"> View page source</a>
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section id="exercicios-file-descriptors-em-c">
+<h1>Exercícios — File Descriptors em C<a class="headerlink" href="#exercicios-file-descriptors-em-c" title="Link to this heading"></a></h1>
+<p><strong>Exercício 1</strong></p>
+<p>Considere o código:</p>
+<div class="highlight-c notranslate"><div class="highlight"><pre><span></span><span class="kt">int</span><span class="w"> </span><span class="n">fd</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">open</span><span class="p">(</span><span class="s">&quot;dados.txt&quot;</span><span class="p">,</span><span class="w"> </span><span class="n">O_RDONLY</span><span class="p">);</span>
+</pre></div>
+</div>
+<p>O que representa a variável fd?</p>
+<hr class="docutils" />
+<p><strong>Exercício 2</strong></p>
+<p>Quais são os três <em>file descriptors</em> padrão existentes em sistemas UNIX/Linux?</p>
+<p>Indique o número e a função de cada um.</p>
+<hr class="docutils" />
+<p><strong>Exercício 3</strong></p>
+<p>Explique porque o valor devolvido por open() deve ser sempre verificado.</p>
+<hr class="docutils" />
+<p><strong>Exercício 4</strong></p>
+<p>O que acontece se esquecermos de usar close(fd) após abrir um ficheiro?</p>
+<hr class="docutils" />
+<p><strong>Exercício 5</strong></p>
+<p>Complete o código para abrir um ficheiro apenas para leitura:</p>
+<div class="highlight-c notranslate"><div class="highlight"><pre><span></span><span class="kt">int</span><span class="w"> </span><span class="n">fd</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">open</span><span class="p">(</span><span class="s">&quot;notas.txt&quot;</span><span class="p">,</span><span class="w"> </span><span class="n">____________</span><span class="p">);</span>
+</pre></div>
+</div>
+<hr class="docutils" />
+<p><strong>Exercício 6</strong></p>
+<p>Complete o código para fechar corretamente um ficheiro:</p>
+<div class="highlight-c notranslate"><div class="highlight"><pre><span></span><span class="n">____________</span><span class="p">(</span><span class="n">fd</span><span class="p">);</span>
+</pre></div>
+</div>
+<hr class="docutils" />
+<p><strong>Exercício 7</strong></p>
+<p>Indique se é Verdadeiro ou Falso:</p>
+<ol class="arabic simple">
+<li><p>stdin corresponde ao file descriptor 0</p></li>
+<li><p>stdout corresponde ao file descriptor 2</p></li>
+<li><p>stderr corresponde ao file descriptor 2</p></li>
+<li><p>open() devolve um file descriptor</p></li>
+<li><p>read() pode funcionar sem file descriptor</p></li>
+</ol>
+<hr class="docutils" />
+<p><strong>Exercício 8</strong></p>
+<p>Observe o código:</p>
+<div class="highlight-c notranslate"><div class="highlight"><pre><span></span><span class="kt">int</span><span class="w"> </span><span class="n">fd</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">open</span><span class="p">(</span><span class="s">&quot;teste.txt&quot;</span><span class="p">,</span><span class="w"> </span><span class="n">O_WRONLY</span><span class="p">);</span>
+<span class="n">write</span><span class="p">(</span><span class="n">fd</span><span class="p">,</span><span class="w"> </span><span class="s">&quot;ABC&quot;</span><span class="p">,</span><span class="w"> </span><span class="mi">3</span><span class="p">);</span>
+</pre></div>
+</div>
+<p>Explique o que este programa faz.</p>
+<hr class="docutils" />
+<p><strong>Exercício 9</strong></p>
+<p>Explique a diferença entre:</p>
+<ul class="simple">
+<li><p>nome do ficheiro</p></li>
+<li><p>file descriptor</p></li>
+</ul>
+<hr class="docutils" />
+<p><strong>Exercício 10</strong></p>
+<p>Porque normalmente o primeiro ficheiro aberto por um programa recebe o valor 3 como file descriptor?</p>
+<hr class="docutils" />
+<p><strong>Exercício 11</strong></p>
+<p>Escreva um pequeno programa em C que:</p>
+<ul class="simple">
+<li><p>abra um ficheiro chamado exemplo.txt</p></li>
+<li><p>verifique se houve erro</p></li>
+<li><p>feche o ficheiro corretamente</p></li>
+</ul>
+<hr class="docutils" />
+<p><strong>Exercício Extra — Interpretação</strong></p>
+<p>Considere:</p>
+<div class="highlight-c notranslate"><div class="highlight"><pre><span></span><span class="kt">int</span><span class="w"> </span><span class="n">fd1</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">open</span><span class="p">(</span><span class="s">&quot;a.txt&quot;</span><span class="p">,</span><span class="w"> </span><span class="n">O_RDONLY</span><span class="p">);</span>
+<span class="kt">int</span><span class="w"> </span><span class="n">fd2</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">open</span><span class="p">(</span><span class="s">&quot;b.txt&quot;</span><span class="p">,</span><span class="w"> </span><span class="n">O_RDONLY</span><span class="p">);</span>
+</pre></div>
+</div>
+<p>Responda:</p>
+<ol class="arabic simple">
+<li><p>fd1 e fd2 terão obrigatoriamente o mesmo valor?</p></li>
+<li><p>Porque razão?</p></li>
+<li><p>Qual será normalmente o valor de fd1?</p></li>
+</ol>
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="intro.html" class="btn btn-neutral float-left" title="File descriptor (fd)" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="SOcalls.html" class="btn btn-neutral float-right" title="System Calls (OS Calls)" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright 2026, Marcia L. Baptista.</p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>

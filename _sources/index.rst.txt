@@ -1,0 +1,27 @@
+File Systems
+===========================
+.. OsWikiFiles documentation master file, created by
+   sphinx-quickstart on Mon May 11 15:22:37 2026.
+   You can adapt this file completely to your liking, but it should at least
+   contain the root `toctree` directive.
+
+
+
+.. toctree::
+   :maxdepth: 2
+   :caption: Contents:
+
+   intro_global
+   exercises
+   intro
+   exercises2
+   SOcalls
+   exercises3
+   repfile
+   ler_escrever
+   exercises4
+   exercises_solved
+   exercises2_solved
+   exercises3_solved
+   exercises4_solved
+   

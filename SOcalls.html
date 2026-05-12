@@ -1,0 +1,285 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" data-content_root="./">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>System Calls (OS Calls) &mdash; OsWikiFiles 2026 documentation</title>
+      <link rel="stylesheet" type="text/css" href="_static/pygments.css?v=b20cc3f5" />
+      <link rel="stylesheet" type="text/css" href="_static/css/theme.css?v=9edc463e" />
+
+  
+      <script src="_static/jquery.js?v=5d32c60e"></script>
+      <script src="_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="_static/documentation_options.js?v=fc6fd62b"></script>
+      <script src="_static/doctools.js?v=fd6eb6e6"></script>
+      <script src="_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script src="_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="genindex.html" />
+    <link rel="search" title="Search" href="search.html" />
+    <link rel="next" title="Biblioteca stdio" href="repfile.html" />
+    <link rel="prev" title="File descriptor (fd)" href="intro.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="index.html" class="icon icon-home">
+            OsWikiFiles
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <p class="caption" role="heading"><span class="caption-text">Contents:</span></p>
+<ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="intro_global.html">Introdução ao Sistema de Ficheiros</a></li>
+<li class="toctree-l1"><a class="reference internal" href="exercises.html">Exercícios — Sistema de Ficheiros</a></li>
+<li class="toctree-l1"><a class="reference internal" href="intro.html">File descriptor (fd)</a></li>
+<li class="toctree-l1 current"><a class="current reference internal" href="#">System Calls (OS Calls)</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="#open">open()</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#read">read()</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#write">write()</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#close">close()</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#lseek">lseek()</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#unlink">unlink()</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#rename">rename()</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#mkdir">mkdir()</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#rmdir">rmdir()</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#resumo">Resumo</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="repfile.html">Biblioteca stdio</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ler_escrever.html">Biblioteca stdio em detalhe</a></li>
+<li class="toctree-l1"><a class="reference internal" href="exercises_solved.html">Resolução — Sistema de Ficheiros</a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="index.html">OsWikiFiles</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="index.html" class="icon icon-home" aria-label="Home"></a></li>
+      <li class="breadcrumb-item active">System Calls (OS Calls)</li>
+      <li class="wy-breadcrumbs-aside">
+            <a href="_sources/SOcalls.rst.txt" rel="nofollow"> View page source</a>
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section id="system-calls-os-calls">
+<h1>System Calls (OS Calls)<a class="headerlink" href="#system-calls-os-calls" title="Link to this heading"></a></h1>
+<p>As <a href="#id1"><span class="problematic" id="id2">*</span></a>system calls- de gestão de ficheiros permitem que um programa use directamente o sistema operativo
+para criar, abrir, ler, escrever e apagar ficheiros.</p>
+<section id="open">
+<h2>open()<a class="headerlink" href="#open" title="Link to this heading"></a></h2>
+<p>O open() serve para abrir um ficheiro.</p>
+<div class="highlight-c notranslate"><div class="highlight"><pre><span></span><span class="kt">int</span><span class="w"> </span><span class="nf">open</span><span class="p">(</span><span class="k">const</span><span class="w"> </span><span class="kt">char</span><span class="w"> </span><span class="o">*</span><span class="n">pathname</span><span class="p">,</span><span class="w"> </span><span class="kt">int</span><span class="w"> </span><span class="n">flags</span><span class="p">);</span>
+</pre></div>
+</div>
+<div class="highlight-c notranslate"><div class="highlight"><pre><span></span><span class="kt">int</span><span class="w"> </span><span class="n">fd</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">open</span><span class="p">(</span><span class="s">&quot;dados.txt&quot;</span><span class="p">,</span><span class="w"> </span><span class="n">O_RDONLY</span><span class="p">);</span>
+</pre></div>
+</div>
+<ul class="simple">
+<li><p>pathname → nome do ficheiro</p></li>
+<li><p>flags → modo de abertura</p>
+<ul>
+<li><p>O_RDONLY → apenas leitura</p></li>
+<li><p>O_WRONLY → apenas escrita</p></li>
+<li><p>O_RDWR → leitura e escrita</p></li>
+<li><p>O_CREAT → cria o ficheiro se não existir</p></li>
+</ul>
+</li>
+</ul>
+<p>O retorno é um file descriptor.</p>
+</section>
+<section id="read">
+<h2>read()<a class="headerlink" href="#read" title="Link to this heading"></a></h2>
+<p>O read() serve para ler dados de um ficheiro.</p>
+<div class="highlight-c notranslate"><div class="highlight"><pre><span></span><span class="kt">ssize_t</span><span class="w"> </span><span class="nf">read</span><span class="p">(</span><span class="kt">int</span><span class="w"> </span><span class="n">fd</span><span class="p">,</span><span class="w"> </span><span class="kt">void</span><span class="w"> </span><span class="o">*</span><span class="n">buffer</span><span class="p">,</span><span class="w"> </span><span class="kt">size_t</span><span class="w"> </span><span class="n">count</span><span class="p">);</span>
+</pre></div>
+</div>
+<div class="highlight-c notranslate"><div class="highlight"><pre><span></span><span class="n">read</span><span class="p">(</span><span class="n">fd</span><span class="p">,</span><span class="w"> </span><span class="n">buffer</span><span class="p">,</span><span class="w"> </span><span class="mi">100</span><span class="p">);</span>
+</pre></div>
+</div>
+<p>Explicação:</p>
+<ul class="simple">
+<li><p>fd → descritor do ficheiro</p></li>
+<li><p>buffer → onde guardar os dados</p></li>
+<li><p>count → número de bytes a ler</p></li>
+</ul>
+</section>
+<section id="write">
+<h2>write()<a class="headerlink" href="#write" title="Link to this heading"></a></h2>
+<p>O write() serve para escrever dados num ficheiro.</p>
+<div class="highlight-c notranslate"><div class="highlight"><pre><span></span><span class="kt">ssize_t</span><span class="w"> </span><span class="nf">write</span><span class="p">(</span><span class="kt">int</span><span class="w"> </span><span class="n">fd</span><span class="p">,</span><span class="w"> </span><span class="k">const</span><span class="w"> </span><span class="kt">void</span><span class="w"> </span><span class="o">*</span><span class="n">buffer</span><span class="p">,</span><span class="w"> </span><span class="kt">size_t</span><span class="w"> </span><span class="n">count</span><span class="p">);</span>
+</pre></div>
+</div>
+<div class="highlight-c notranslate"><div class="highlight"><pre><span></span><span class="n">write</span><span class="p">(</span><span class="n">fd</span><span class="p">,</span><span class="w"> </span><span class="s">&quot;Olá&quot;</span><span class="p">,</span><span class="w"> </span><span class="mi">3</span><span class="p">);</span>
+</pre></div>
+</div>
+</section>
+<section id="close">
+<h2>close()<a class="headerlink" href="#close" title="Link to this heading"></a></h2>
+<p>O close() serve para fechar um ficheiro.</p>
+<div class="highlight-c notranslate"><div class="highlight"><pre><span></span><span class="kt">int</span><span class="w"> </span><span class="nf">close</span><span class="p">(</span><span class="kt">int</span><span class="w"> </span><span class="n">fd</span><span class="p">);</span>
+</pre></div>
+</div>
+<div class="highlight-c notranslate"><div class="highlight"><pre><span></span><span class="n">close</span><span class="p">(</span><span class="n">fd</span><span class="p">);</span>
+</pre></div>
+</div>
+<ul class="simple">
+<li><p>liberta recursos do sistema</p></li>
+<li><p>deve ser chamada sempre no final</p></li>
+</ul>
+</section>
+<section id="lseek">
+<h2>lseek()<a class="headerlink" href="#lseek" title="Link to this heading"></a></h2>
+<p>O lseek() permite mover o cursor dentro do ficheiro.</p>
+<div class="highlight-c notranslate"><div class="highlight"><pre><span></span><span class="kt">off_t</span><span class="w"> </span><span class="nf">lseek</span><span class="p">(</span><span class="kt">int</span><span class="w"> </span><span class="n">fd</span><span class="p">,</span><span class="w"> </span><span class="kt">off_t</span><span class="w"> </span><span class="n">offset</span><span class="p">,</span><span class="w"> </span><span class="kt">int</span><span class="w"> </span><span class="n">whence</span><span class="p">);</span>
+</pre></div>
+</div>
+<div class="highlight-c notranslate"><div class="highlight"><pre><span></span><span class="n">lseek</span><span class="p">(</span><span class="n">fd</span><span class="p">,</span><span class="w"> </span><span class="mi">0</span><span class="p">,</span><span class="w"> </span><span class="n">SEEK_SET</span><span class="p">);</span>
+</pre></div>
+</div>
+<ul class="simple">
+<li><p>SEEK_SET → início</p></li>
+<li><p>SEEK_CUR → posição atual</p></li>
+<li><p>SEEK_END → fim do ficheiro</p></li>
+</ul>
+</section>
+<section id="unlink">
+<h2>unlink()<a class="headerlink" href="#unlink" title="Link to this heading"></a></h2>
+<p>O unlink() remove um ficheiro.</p>
+<div class="highlight-c notranslate"><div class="highlight"><pre><span></span><span class="kt">int</span><span class="w"> </span><span class="nf">unlink</span><span class="p">(</span><span class="k">const</span><span class="w"> </span><span class="kt">char</span><span class="w"> </span><span class="o">*</span><span class="n">pathname</span><span class="p">);</span>
+</pre></div>
+</div>
+<div class="highlight-c notranslate"><div class="highlight"><pre><span></span><span class="n">unlink</span><span class="p">(</span><span class="s">&quot;dados.txt&quot;</span><span class="p">);</span>
+</pre></div>
+</div>
+</section>
+<section id="rename">
+<h2>rename()<a class="headerlink" href="#rename" title="Link to this heading"></a></h2>
+<p>O rename() altera o nome de um ficheiro.</p>
+<div class="highlight-c notranslate"><div class="highlight"><pre><span></span><span class="kt">int</span><span class="w"> </span><span class="nf">rename</span><span class="p">(</span><span class="k">const</span><span class="w"> </span><span class="kt">char</span><span class="w"> </span><span class="o">*</span><span class="n">oldname</span><span class="p">,</span><span class="w"> </span><span class="k">const</span><span class="w"> </span><span class="kt">char</span><span class="w"> </span><span class="o">*</span><span class="n">newname</span><span class="p">);</span>
+</pre></div>
+</div>
+<div class="highlight-c notranslate"><div class="highlight"><pre><span></span><span class="n">rename</span><span class="p">(</span><span class="s">&quot;a.txt&quot;</span><span class="p">,</span><span class="w"> </span><span class="s">&quot;b.txt&quot;</span><span class="p">);</span>
+</pre></div>
+</div>
+</section>
+<section id="mkdir">
+<h2>mkdir()<a class="headerlink" href="#mkdir" title="Link to this heading"></a></h2>
+<p>O mkdir() cria uma diretoria.</p>
+<div class="highlight-c notranslate"><div class="highlight"><pre><span></span><span class="kt">int</span><span class="w"> </span><span class="nf">mkdir</span><span class="p">(</span><span class="k">const</span><span class="w"> </span><span class="kt">char</span><span class="w"> </span><span class="o">*</span><span class="n">pathname</span><span class="p">,</span><span class="w"> </span><span class="kt">mode_t</span><span class="w"> </span><span class="n">mode</span><span class="p">);</span>
+</pre></div>
+</div>
+<div class="highlight-c notranslate"><div class="highlight"><pre><span></span><span class="n">mkdir</span><span class="p">(</span><span class="s">&quot;docs&quot;</span><span class="p">,</span><span class="w"> </span><span class="mo">0777</span><span class="p">);</span>
+</pre></div>
+</div>
+</section>
+<section id="rmdir">
+<h2>rmdir()<a class="headerlink" href="#rmdir" title="Link to this heading"></a></h2>
+<p>O rmdir() remove uma diretoria vazia.</p>
+<div class="highlight-c notranslate"><div class="highlight"><pre><span></span><span class="kt">int</span><span class="w"> </span><span class="nf">rmdir</span><span class="p">(</span><span class="k">const</span><span class="w"> </span><span class="kt">char</span><span class="w"> </span><span class="o">*</span><span class="n">pathname</span><span class="p">);</span>
+</pre></div>
+</div>
+<div class="highlight-c notranslate"><div class="highlight"><pre><span></span><span class="n">rmdir</span><span class="p">(</span><span class="s">&quot;docs&quot;</span><span class="p">);</span>
+</pre></div>
+</div>
+</section>
+<section id="resumo">
+<h2>Resumo<a class="headerlink" href="#resumo" title="Link to this heading"></a></h2>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>System Call</p></th>
+<th class="head"><p>Função</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>open()</p></td>
+<td><p>Abrir ficheiro</p></td>
+</tr>
+<tr class="row-odd"><td><p>read()</p></td>
+<td><p>Ler ficheiro</p></td>
+</tr>
+<tr class="row-even"><td><p>write()</p></td>
+<td><p>Escrever ficheiro</p></td>
+</tr>
+<tr class="row-odd"><td><p>close()</p></td>
+<td><p>Fechar ficheiro</p></td>
+</tr>
+<tr class="row-even"><td><p>lseek()</p></td>
+<td><p>Mover cursor no ficheiro</p></td>
+</tr>
+<tr class="row-odd"><td><p>unlink()</p></td>
+<td><p>Apagar ficheiro</p></td>
+</tr>
+<tr class="row-even"><td><p>rename()</p></td>
+<td><p>Renomear ficheiro</p></td>
+</tr>
+<tr class="row-odd"><td><p>mkdir()</p></td>
+<td><p>Criar diretoria</p></td>
+</tr>
+<tr class="row-even"><td><p>rmdir()</p></td>
+<td><p>Remover diretoria</p></td>
+</tr>
+</tbody>
+</table>
+</section>
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="intro.html" class="btn btn-neutral float-left" title="File descriptor (fd)" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="repfile.html" class="btn btn-neutral float-right" title="Biblioteca stdio" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright 2026, Marcia L. Baptista.</p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>
